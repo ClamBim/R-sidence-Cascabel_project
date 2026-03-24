@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hébergement - Plateforme MMS Visualisateur</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            animation: slideDown 0.6s ease-out;
+        }
+        
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        
+        .options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .option-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+            animation: slideUp 0.6s ease-out;
+        }
+        
+        .option-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 50px rgba(0,0,0,0.3);
+        }
+        
+        .option-card.recommended {
+            border: 3px solid #667eea;
+            position: relative;
+        }
+        
+        .badge {
+            position: absolute;
+            top: -15px;
+            right: 20px;
+            background: #667eea;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.85em;
+        }
+        
+        .option-card h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+        
+        .option-card .emoji {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .stars {
+            color: #ffc107;
+            font-size: 1.1em;
+            margin: 10px 0;
+        }
+        
+        .price {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #28a745;
+            margin: 10px 0;
+        }
+        
+        .description {
+            color: #666;
+            line-height: 1.6;
+            margin: 15px 0;
+            font-size: 0.95em;
+        }
+        
+        .features {
+            list-style: none;
+            margin: 15px 0;
+            font-size: 0.9em;
+        }
+        
+        .features li {
+            padding: 5px 0;
+            color: #555;
+        }
+        
+        .features li:before {
+            content: "✓ ";
+            color: #28a745;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: background 0.3s;
+            margin-top: 15px;
+            border: none;
+            cursor: pointer;
+            font-size: 0.95em;
+            font-weight: 600;
+        }
+        
+        .btn:hover {
+            background: #5568d3;
+        }
+        
+        .btn-success {
+            background: #28a745;
+        }
+        
+        .btn-success:hover {
+            background: #218838;
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+        }
+        
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+        
+        .info-box {
+            background: rgba(255,255,255,0.95);
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            animation: slideUp 0.8s ease-out;
+        }
+        
+        .info-box h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        
+        .step-list {
+            list-style: none;
+            counter-reset: step-counter;
+        }
+        
+        .step-list li {
+            counter-increment: step-counter;
+            margin: 10px 0;
+            padding-left: 35px;
+            position: relative;
+            color: #333;
+        }
+        
+        .step-list li:before {
+            content: counter(step-counter);
+            position: absolute;
+            left: 0;
+            width: 30px;
+            height: 30px;
+            background: #667eea;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+        
+        .code-block {
+            background: #f5f5f5;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85em;
+            overflow-x: auto;
+            color: #333;
+        }
+        
+        .copy-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.8em;
+            float: right;
+        }
+        
+        .copy-btn:hover {
+            background: #5568d3;
+        }
+        
+        footer {
+            text-align: center;
+            color: white;
+            margin-top: 60px;
+            padding: 20px;
+            opacity: 0.9;
+        }
+        
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .tabs {
+            margin: 20px 0;
+        }
+        
+        .tab-buttons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .tab-button {
+            background: #e0e0e0;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s;
+            font-weight: 600;
+        }
+        
+        .tab-button.active {
+            background: #667eea;
+            color: white;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚀 Hébergement Plateforme MMS</h1>
+            <p>Rendez votre visualiseur 360° accessible en ligne en quelques minutes</p>
+        </header>
+        
+        <div class="options">
+            <!-- Render.com -->
+            <div class="option-card recommended">
+                <div class="badge">⭐ RECOMMANDÉ</div>
+                <div class="emoji">🎨</div>
+                <h2>Render.com</h2>
+                <div class="description">
+                    Plateforme de déploiement moderne et simple pour applications Python
+                </div>
+                <div class="stars">⭐⭐⭐⭐ (4.5/5)</div>
+                <div class="price">✓ GRATUIT</div>
+                <ul class="features">
+                    <li>Déploiement automatique depuis Git</li>
+                    <li>Performance excellente</li>
+                    <li>Support 24/7</li>
+                    <li>Domaine gratuit .onrender.com</li>
+                </ul>
+                <a href="https://dashboard.render.com/register" class="btn btn-success" target="_blank">
+                    Commencer →
+                </a>
+            </div>
+            
+            <!-- Railway -->
+            <div class="option-card">
+                <div class="emoji">🚂</div>
+                <h2>Railway.app</h2>
+                <div class="description">
+                    Infrastructure moderne avec $5 de crédit gratuit
+                </div>
+                <div class="stars">⭐⭐⭐⭐⭐ (5/5)</div>
+                <div class="price">✓ GRATUIT ($5 crédit)</div>
+                <ul class="features">
+                    <li>Interface intuitive</li>
+                    <li>Performance très rapide</li>
+                    <li>Support excellent</li>
+                    <li>Scalabilité simple</li>
+                </ul>
+                <a href="https://railway.app/register" class="btn" target="_blank">
+                    Commencer →
+                </a>
+            </div>
+            
+            <!-- PythonAnywhere -->
+            <div class="option-card">
+                <div class="emoji">🐍</div>
+                <h2>PythonAnywhere</h2>
+                <div class="description">
+                    Hébergement spécialisé Python avec interface web
+                </div>
+                <div class="stars">⭐⭐⭐ (3.5/5)</div>
+                <div class="price">✓ GRATUIT (avec limitations)</div>
+                <ul class="features">
+                    <li>Environnement Python intégré</li>
+                    <li>Interface web facile</li>
+                    <li>Idéal pour débutants</li>
+                    <li>Configuration simple</li>
+                </ul>
+                <a href="https://www.pythonanywhere.com" class="btn btn-secondary" target="_blank">
+                    Commencer →
+                </a>
+            </div>
+        </div>
+        
+        <!-- Guide complet -->
+        <div class="info-box">
+            <h3>📋 Guide Rapide (5 minutes)</h3>
+            <ol class="step-list">
+                <li><strong>Créez un compte GitHub</strong> - https://github.com/signup</li>
+                <li><strong>Poussez votre code</strong> - Utilisez le script deploy.ps1 ou les commandes Git</li>
+                <li><strong>Inscrivez-vous à Render.com</strong> - https://dashboard.render.com/register</li>
+                <li><strong>Créez un Web Service</strong> - Sélectionnez votre repository</li>
+                <li><strong>Attendez 2-3 minutes</strong> - Votre plateforme sera en ligne !</li>
+            </ol>
+        </div>
+        
+        <!-- Commandes Git -->
+        <div class="info-box">
+            <h3>🔧 Commandes pour déployer</h3>
+            
+            <div class="tabs">
+                <div class="tab-buttons">
+                    <button class="tab-button active" onclick="switchTab('cmd1')">Automatique (PowerShell)</button>
+                    <button class="tab-button" onclick="switchTab('cmd2')">Manuelle (Commandes Git)</button>
+                </div>
+                
+                <div id="cmd1" class="tab-content active">
+                    <p>Exécutez ce script PowerShell dans votre dossier plateforme-mms-visualisateur :</p>
+                    <div class="code-block">
+                        <button class="copy-btn" onclick="copyToClipboard('.code-block-1')">Copier</button>
+                        <div class="code-block-1">.\deploy.ps1</div>
+                    </div>
+                    <p style="margin-top: 15px; color: #666;">Le script fera le reste automatiquement !</p>
+                </div>
+                
+                <div id="cmd2" class="tab-content">
+                    <p>Exécutez ces commandes dans PowerShell :</p>
+                    <div class="code-block">
+                        <button class="copy-btn" onclick="copyToClipboard('.code-block-2')">Copier</button>
+                        <pre class="code-block-2">cd "c:\Users\Elfadili\Desktop\AMAL_clambim\01-PLATEFORME_AMAL\plateforme-mms-visualisateur"
+
+git remote add origin https://github.com/VOTRE_USERNAME/plateforme-mms.git
+
+git add -A
+
+git commit -m "Initial commit"
+
+git branch -M main
+
+git push -u origin main</pre>
+                    </div>
+                    <p style="margin-top: 15px; color: #666;">⚠️ Remplacez <strong>VOTRE_USERNAME</strong> par votre nom d'utilisateur GitHub</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- URL finale -->
+        <div class="info-box" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border-left-color: white;">
+            <h3 style="color: white; text-shadow: 1px 1px 2px rgba(0,0,0,0.3);">🌐 Votre URL finale</h3>
+            <p style="margin: 15px 0; font-size: 1.1em;">Une fois déployée sur Render, votre plateforme sera accessible à :</p>
+            <div class="code-block" style="background: rgba(255,255,255,0.1); color: white; border-color: rgba(255,255,255,0.3);">
+                <button class="copy-btn" onclick="copyToClipboard('.final-url')" style="background: white; color: #667eea;">Copier</button>
+                <div class="final-url" style="font-size: 1.2em; margin: 10px 0;">https://plateforme-mms.onrender.com</div>
+            </div>
+        </div>
+        
+        <!-- Vérification du déploiement -->
+        <div class="info-box">
+            <h3>✓ Vérifier le déploiement</h3>
+            <ol class="step-list">
+                <li>Allez sur https://dashboard.render.com</li>
+                <li>Cliquez sur votre service "plateforme-mms"</li>
+                <li>Regardez les <strong>Logs</strong> en bas à droite</li>
+                <li>Attendez le message "✓ Build succeeded"</li>
+                <li>Cliquez sur votre URL une fois prête</li>
+            </ol>
+        </div>
+        
+        <!-- Dépannage -->
+        <div class="info-box">
+            <h3>⚠️ Problèmes courants</h3>
+            <p><strong>❌ Erreur : "Cannot import yolo11n-seg.pt"</strong></p>
+            <p style="color: #666; margin: 10px 0;">Le fichier du modèle YOLO est trop volumineux. C'est normal ! Render téléchargera automatiquement le modèle au démarrage.</p>
+            
+            <p style="margin-top: 20px;"><strong>❌ Service "Spinning up" depuis longtemps</strong></p>
+            <p style="color: #666; margin: 10px 0;">C'est normal. La première installation peut prendre 5-10 minutes. Soyez patient !</p>
+            
+            <p style="margin-top: 20px;"><strong>❌ Erreur 502 Bad Gateway</strong></p>
+            <p style="color: #666; margin: 10px 0;">Cliquez "Manual Deploy" dans le dashboard Render pour relancer la compilation.</p>
+        </div>
+        
+        <footer>
+            <p>🎉 Votre plateforme MMS Visualisateur prête à être partagée avec le monde !</p>
+            <p style="margin-top: 15px; font-size: 0.9em;">Créée par <strong>EL FADILI Amal</strong> - Mars 2026</p>
+        </footer>
+    </div>
+    
+    <script>
+        function copyToClipboard(selector) {
+            const text = document.querySelector(selector).textContent;
+            navigator.clipboard.writeText(text).then(() => {
+                const btn = event.target;
+                const original = btn.textContent;
+                btn.textContent = '✓ Copié !';
+                setTimeout(() => {
+                    btn.textContent = original;
+                }, 2000);
+            }).catch(err => {
+                alert('Erreur lors de la copie');
+            });
+        }
+        
+        function switchTab(tabId) {
+            // Masquer tous les onglets
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Désactiver tous les boutons
+            document.querySelectorAll('.tab-button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Afficher l'onglet sélectionné
+            document.getElementById(tabId).classList.add('active');
+            
+            // Activer le bouton correspondant
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>
